@@ -1,0 +1,42 @@
+[debug] [2026-12-05T17:03:31.640Z] ----------------------------------------------------------------------
+[debug] [2026-12-05T17:03:31.643Z] Command:       /Users/elod.sorban/.nvm/versions/node/v22.23.4/bin/node /Users/elod.sorban/repos/ukov/node_modules/.bin/firebase emulators:start --only hosting --project demo-ukov
+[debug] [2026-12-05T17:03:31.643Z] CLI Version:   14.27.0
+[debug] [2026-12-05T17:03:31.643Z] Platform:      darwin
+[debug] [2026-12-05T17:03:31.643Z] Node Version:  v22.23.4
+[debug] [2026-12-05T17:03:31.643Z] Time:          Sat Dec 05 2026 19:03:31 GMT+0200 (Eastern European Standard Time)
+[debug] [2026-12-05T17:03:31.643Z] ----------------------------------------------------------------------
+[debug] 
+[info] i  emulators: Starting emulators: hosting {"metadata":{"emulator":{"name":"hub"},"message":"Starting emulators: hosting"}}
+[info] i  emulators: Detected demo project ID "demo-ukov", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail. {"metadata":{"emulator":{"name":"hub"},"message":"Detected demo project ID \"demo-ukov\", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail."}}
+[debug] [2026-12-05T17:03:31.940Z] [logging] Logging Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[warn] ⚠  hosting: Hosting Emulator unable to start on port 5000, starting on 5002 instead. {"metadata":{"emulator":{"name":"hosting"},"message":"Hosting Emulator unable to start on port 5000, starting on 5002 instead."}}
+[debug] [2026-12-05T17:03:31.940Z] [hosting] Hosting Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2026-12-05T17:03:31.940Z] assigned listening specs for emulators {"user":{"hub":[{"address":"127.0.0.1","family":"IPv4","port":4400},{"address":"::1","family":"IPv6","port":4400}],"logging":[{"address":"127.0.0.1","family":"IPv4","port":4500}],"hosting":[{"address":"127.0.0.1","family":"IPv4","port":5002}]},"metadata":{"message":"assigned listening specs for emulators"}}
+[debug] [2026-12-05T17:03:31.943Z] Emulator locator file path: /var/folders/76/m9mx1j6d77l70t08rhzq4wswwtj6lm/T/hub-demo-ukov.json
+[debug] [2026-12-05T17:03:31.943Z] [hub] writing locator at /var/folders/76/m9mx1j6d77l70t08rhzq4wswwtj6lm/T/hub-demo-ukov.json
+[debug] [2026-12-05T17:03:31.951Z] No OAuth tokens found
+[debug] [2026-12-05T17:03:31.951Z] No OAuth tokens found
+[debug] [2026-12-05T17:03:31.951Z] Unable to refresh auth: not yet authenticated.
+[info] i  hosting[demo-ukov]: Serving hosting files from: public {"metadata":{"emulator":{"name":"hosting"},"message":"Serving hosting files from: \u001b[1mpublic\u001b[22m"}}
+[info] ✔  hosting[demo-ukov]: Local server: http://127.0.0.1:5002 {"metadata":{"emulator":{"name":"hosting"},"message":"Local server: \u001b[4m\u001b[1mhttp://127.0.0.1:5002\u001b[22m\u001b[24m"}}
+[warn] ⚠  emulators: The Emulator UI is not starting because none of the running emulators have a UI component. {"metadata":{"emulator":{"name":"hub"},"message":"The Emulator UI is not starting because none of the running emulators have a UI component."}}
+[debug] [2026-12-05T17:03:31.989Z] Could not find VSCode notification endpoint: FetchError: request to http://localhost:40001/vscode/notify failed, reason: . If you are not running the Firebase Data Connect VSCode extension, this is expected and not an issue.
+[info] 
+┌─────────────────────────────────────────────────────────────┐
+│ ✔  All emulators ready! It is now safe to connect your app. │
+└─────────────────────────────────────────────────────────────┘
+
+┌──────────┬────────────────┐
+│ Emulator │ Host:Port      │
+├──────────┼────────────────┤
+│ Hosting  │ 127.0.0.1:5002 │
+└──────────┴────────────────┘
+  Emulator Hub host: 127.0.0.1 port: 4400
+  Other reserved ports: 4500
+
+Issues? Report them at https://github.com/firebase/firebase-tools/issues and attach the *-debug.log files.
+ 
+[info] i  hosting: 127.0.0.1 - - [05/Dec/2026:17:03:35 +0000] "GET / HTTP/1.1" 200 - "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0" {"metadata":{"emulator":{"name":"hosting"},"message":"127.0.0.1 - - [05/Dec/2026:17:03:35 +0000] \"GET / HTTP/1.1\" 200 - \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0\""}}
+[info] i  hosting: 127.0.0.1 - - [05/Dec/2026:17:03:35 +0000] "GET /logo.jpg HTTP/1.1" 200 244290 "http://127.0.0.1:5002/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0" {"metadata":{"emulator":{"name":"hosting"},"message":"127.0.0.1 - - [05/Dec/2026:17:03:35 +0000] \"GET /logo.jpg HTTP/1.1\" 200 244290 \"http://127.0.0.1:5002/\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0\""}}
+[info] i  hosting: 127.0.0.1 - - [05/Dec/2026:17:03:35 +0000] "GET /favicon-16x16.png HTTP/1.1" 200 1092 "http://127.0.0.1:5002/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0" {"metadata":{"emulator":{"name":"hosting"},"message":"127.0.0.1 - - [05/Dec/2026:17:03:35 +0000] \"GET /favicon-16x16.png HTTP/1.1\" 200 1092 \"http://127.0.0.1:5002/\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0\""}}
+[info] i  hosting: 127.0.0.1 - - [05/Dec/2026:17:03:35 +0000] "GET /apple-touch-icon.png HTTP/1.1" 200 41816 "http://127.0.0.1:5002/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0" {"metadata":{"emulator":{"name":"hosting"},"message":"127.0.0.1 - - [05/Dec/2026:17:03:35 +0000] \"GET /apple-touch-icon.png HTTP/1.1\" 200 41816 \"http://127.0.0.1:5002/\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0\""}}

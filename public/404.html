@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title id="docTitle">404 — udvarhelyszekicserkeszekert.ro</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #0d3b24 0%, #14532d 55%, #1c6b3c 100%);
+      color: #fff; text-align: center; padding: 24px;
+    }
+    .lang-switch {
+      position: fixed; top: 16px; right: 16px;
+      width: 88px; height: 38px; padding: 4px;
+      display: flex; align-items: center;
+      font: inherit; font-size: 0.82rem; font-weight: 600;
+      color: #14532d;
+      background: rgba(255,255,255,0.94);
+      border: none; border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(3,30,15,0.35); cursor: pointer;
+    }
+    .lang-switch .opt {
+      position: relative; z-index: 1;
+      width: 50%; text-align: center;
+      transition: color 0.25s;
+    }
+    .lang-switch .knob {
+      position: absolute; top: 4px; left: 4px;
+      width: calc(50% - 4px); height: calc(100% - 8px);
+      background: #14532d; border-radius: 999px;
+      transition: transform 0.25s ease;
+    }
+    .lang-switch[data-lang="hu"] .knob { transform: translateX(100%); }
+    .lang-switch[data-lang="ro"] .opt-ro,
+    .lang-switch[data-lang="hu"] .opt-hu { color: #ffffff; }
+    h1 { font-size: 2.4rem; margin-bottom: 8px; }
+    p { margin-bottom: 14px; opacity: 0.9; }
+    a { color: #b9f6ca; }
+  </style>
+</head>
+<body>
+  <button id="langSwitch" class="lang-switch" role="switch" aria-checked="false" aria-label="Limba" data-lang="ro">
+    <span class="opt opt-ro">RO</span>
+    <span class="opt opt-hu">HU</span>
+    <span class="knob" aria-hidden="true"></span>
+  </button>
+  <div>
+    <h1>404</h1>
+    <p id="msg"></p>
+    <p><a href="/" id="home"></a></p>
+  </div>
+  <script>
+    var I18N = {
+      ro: { title: '404 — udvarhelyszekicserkeszekert.ro', msg: 'Pagina nu există.', home: '← Înapoi la pagina principală', label: 'Limba' },
+      hu: { title: '404 — udvarhelyszekicserkeszekert.ro', msg: 'A lap nem található.', home: '← Vissza a főoldalra', label: 'Nyelv' }
+    };
+    var sw = document.getElementById('langSwitch');
+    function apply(lang) {
+      var t = I18N[lang] || I18N.ro;
+      document.documentElement.lang = lang;
+      document.getElementById('docTitle').textContent = t.title;
+      document.getElementById('msg').textContent = t.msg;
+      document.getElementById('home').textContent = t.home;
+      sw.setAttribute('aria-label', t.label);
+      sw.setAttribute('aria-checked', lang === 'hu' ? 'true' : 'false');
+      sw.setAttribute('data-lang', lang);
+      try { localStorage.setItem('ukov-lang', lang); } catch (e) {}
+    }
+    sw.addEventListener('click', function () {
+      apply(document.documentElement.lang === 'hu' ? 'ro' : 'hu');
+    });
+    var saved = null;
+    try { saved = localStorage.getItem('ukov-lang'); } catch (e) {}
+    apply(saved && I18N[saved] ? saved : 'ro');
+  </script>
+</body>
+</html>

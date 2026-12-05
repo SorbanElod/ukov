@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title id="docTitle">Asociatia Cercetasii Zonei Odorhei - Udvarhelyszeki Cserkeszekert - Site în construcție</title>
+  <meta id="metaDesc" name="description" content="Domeniul udvarhelyszekicserkeszekert.ro este asociat oficial cu organizația Asociatia Cercetasii Zonei Odorhei - Udvarhelyszeki Cserkeszekert (c.z.o. - U.sz.cs.). Site în construcție.">
+  <!-- Optional alternative to the DNS TXT record for Google domain verification: -->
+  <!-- <meta name="google-site-verification" content="PASTE_THE_CODE_FROM_GOOGLE_HERE"> -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" id="ogTitle" content="Asociatia Cercetasii Zonei Odorhei - Udvarhelyszeki Cserkeszekert">
+  <meta property="og:description" content="Domeniul udvarhelyszekicserkeszekert.ro este asociat oficial cu organizația Asociatia Cercetasii Zonei Odorhei - Udvarhelyszeki Cserkeszekert (c.z.o. - U.sz.cs.).">
+  <meta property="og:image" content="/logo.jpg">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(1100px 520px at 50% -80px, rgba(255,255,255,0.10), transparent 60%),
+        linear-gradient(180deg, #0d3b24 0%, #14532d 55%, #1c6b3c 100%);
+      color: #17301f;
+      padding: 24px;
+      overflow-x: hidden;
+    }
+    .lang-switch {
+      position: fixed; top: 16px; right: 16px; z-index: 10;
+      width: 88px; height: 38px; padding: 4px;
+      display: flex; align-items: center;
+      font: inherit; font-size: 0.82rem; font-weight: 600;
+      color: #14532d;
+      background: rgba(255,255,255,0.94);
+      border: none; border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(3,30,15,0.35);
+      cursor: pointer;
+    }
+    .lang-switch .opt {
+      position: relative; z-index: 1;
+      width: 50%; text-align: center;
+      transition: color 0.25s;
+    }
+    .lang-switch .knob {
+      position: absolute; top: 4px; left: 4px;
+      width: calc(50% - 4px); height: calc(100% - 8px);
+      background: #14532d; border-radius: 999px;
+      transition: transform 0.25s ease;
+    }
+    .lang-switch[data-lang="hu"] .knob { transform: translateX(100%); }
+    .lang-switch[data-lang="ro"] .opt-ro,
+    .lang-switch[data-lang="hu"] .opt-hu { color: #ffffff; }
+    .card {
+      position: relative; z-index: 2;
+      background: linear-gradient(150deg, #ffffff 0%, #f1faf3 45%, #e4f3e9 60%, #ffffff 100%);
+      background-size: 220% 220%;
+      animation: cardGlow 10s ease-in-out infinite, floaty 7s ease-in-out infinite;
+      border-radius: 28px;
+      box-shadow: 0 24px 60px rgba(3,30,15,0.5);
+      max-width: 960px; width: 100%;
+      padding: 52px 60px 48px;
+      text-align: center;
+    }
+    @keyframes cardGlow {
+      0%, 100% { background-position: 0% 0%; }
+      50%      { background-position: 100% 100%; }
+    }
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-8px); }
+    }
+    .logo {
+      width: 172px; height: 172px;
+      border-radius: 50%; object-fit: cover;
+      border: 4px solid #e8f5e9;
+      box-shadow: 0 6px 18px rgba(3,30,15,0.30);
+      margin-bottom: 22px;
+    }
+    h1 { font-size: 1.7rem; line-height: 1.3; color: #14532d; margin-bottom: 18px; }
+    .statement {
+      background: #eef7ee;
+      border: 1px solid #cde8cf;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 1.02rem; line-height: 1.6;
+      color: #1e3a26;
+      margin-bottom: 16px;
+    }
+    .statement strong { color: #14532d; }
+    .muted { color: #6b7a6f; font-size: 0.95rem; }
+    footer {
+      position: relative; z-index: 2;
+      margin-top: 18px; font-size: 0.78rem;
+      color: rgba(255,255,255,0.78); text-align: center;
+    }
+    #forest {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      width: 100%; height: clamp(170px, 34vh, 340px);
+      z-index: 0; pointer-events: none;
+    }
+    .snowflake {
+      position: fixed; top: -12px; z-index: 1;
+      border-radius: 50%; background: #fff;
+      pointer-events: none;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0%   { transform: translate(0, -12px); }
+      100% { transform: translate(26px, 105vh); }
+    }
+    .star {
+      position: fixed; z-index: 0;
+      border-radius: 50%; background: #fff;
+      pointer-events: none;
+      animation: twinkle 3s ease-in-out infinite alternate;
+    }
+    @keyframes twinkle { from { opacity: 0.12; } to { opacity: 0.65; } }
+    @media (max-width: 640px) {
+      .card { padding: 36px 24px; }
+      h1 { font-size: 1.35rem; }
+      .logo { width: 120px; height: 120px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .snowflake, .star, .card { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <button id="langSwitch" class="lang-switch" role="switch" aria-checked="false" aria-label="Limba" data-lang="ro">
+    <span class="opt opt-ro">RO</span>
+    <span class="opt opt-hu">HU</span>
+    <span class="knob" aria-hidden="true"></span>
+  </button>
+
+  <svg id="forest" aria-hidden="true"></svg>
+
+  <main class="card">
+    <img class="logo" id="logo" src="/logo.jpg" alt="Emblema">
+    <h1 id="h1"></h1>
+    <p class="statement" id="statement"></p>
+    <!-- TODO înainte de review-ul Google for Nonprofits: adăugați CIF-ul și un email de contact pe acest domeniu, ex.:
+         <p class="statement">CIF: 00000000 &middot; Contact: contact@udvarhelyszekicserkeszekert.ro</p> -->
+    <p class="muted" id="muted"></p>
+  </main>
+  <footer>&copy; <span id="y"></span> Asociatia Cercetasii Zonei Odorhei - Udvarhelyszeki Cserkeszekert (c.z.o. - U.sz.cs.)</footer>
+
+  <script>
+    var I18N = {
+      ro: {
+        title: 'Asociatia Cercetasii Zonei Odorhei - Udvarhelyszeki Cserkeszekert - Site în construcție',
+        meta: 'Domeniul udvarhelyszekicserkeszekert.ro este asociat oficial cu organizația Asociatia Cercetasii Zonei Odorhei - Udvarhelyszeki Cserkeszekert (c.z.o. - U.sz.cs.). Site în construcție.',
+        h1: 'Asociația Cercetașii Zonei Odorhei',
+        statement: 'Acest domeniu (<strong>udvarhelyszekicserkeszekert.ro</strong>) este asociat oficial organizației <strong>Asociatia Cercetasii Zonei Odorhei - Udvarhelyszeki Cserkeszekert (c.z.o. - U.sz.cs.)</strong>.',
+        muted: 'Site în construcție',
+        alt: 'Emblema Asociatiei Cercetasii Zonei Odorhei - Udvarhelyszeki Cserkeszekert',
+        ogTitle: 'Asociatia Cercetasii Zonei Odorhei - Udvarhelyszeki Cserkeszekert',
+        selectLabel: 'Limba'
+      },
+      hu: {
+        title: 'Udvarhely Körzet Románia Magyar Cserkészövetség - A honlap fejlesztés alatt áll',
+        meta: 'Az udvarhelyszekicserkeszekert.ro domain hivatalosan az Asociatia Cercetasii Zonei Odorhei - Udvarhelyszeki Cserkeszekert (c.z.o. - U.sz.cs.) szervezethez tartozik. A honlap fejlesztés alatt áll.',
+        h1: 'Udvarhelyszéki Cserkészekért Egyesület',
+        statement: 'Az <strong>udvarhelyszekicserkeszekert.ro</strong> domain hivatalosan az <strong>Asociatia Cercetasii Zonei Odorhei - Udvarhelyszeki Cserkeszekert (c.z.o. - U.sz.cs.)</strong> szervezethez tartozik.',
+        muted: 'A honlap fejlesztés alatt áll',
+        alt: 'Udvarhely Körzet Románia Magyar Cserkészövetség emblémája',
+        ogTitle: 'Udvarhely Körzet Románia Magyar Cserkészövetség',
+        selectLabel: 'Nyelv'
+      }
+    };
+
+    var langSwitch = document.getElementById('langSwitch');
+
+    function applyLang(lang) {
+      var t = I18N[lang] || I18N.ro;
+      document.documentElement.lang = lang;
+      document.getElementById('docTitle').textContent = t.title;
+      document.getElementById('metaDesc').setAttribute('content', t.meta);
+      document.getElementById('h1').textContent = t.h1;
+      document.getElementById('statement').innerHTML = t.statement;
+      document.getElementById('muted').textContent = t.muted;
+      document.getElementById('logo').alt = t.alt;
+      document.getElementById('ogTitle').setAttribute('content', t.ogTitle);
+      langSwitch.setAttribute('aria-label', t.selectLabel);
+      langSwitch.setAttribute('aria-checked', lang === 'hu' ? 'true' : 'false');
+      langSwitch.setAttribute('data-lang', lang);
+      try { localStorage.setItem('ukov-lang', lang); } catch (e) {}
+    }
+
+    function initialLang() {
+      var m = /[?&]lang=(ro|hu)/.exec(location.search);
+      if (m) return m[1];
+      try {
+        var saved = localStorage.getItem('ukov-lang');
+        if (saved && I18N[saved]) return saved;
+      } catch (e) {}
+      var nav = (navigator.language || 'ro').toLowerCase();
+      if (nav.indexOf('hu') === 0) return 'hu';
+      return 'ro';
+    }
+
+    langSwitch.addEventListener('click', function () {
+      applyLang(document.documentElement.lang === 'hu' ? 'ro' : 'hu');
+    });
+    applyLang(initialLang());
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // Pine forest background: built to the exact pixel size of the viewport strip,
+    // so trees are never stretched or clipped mid-screen; rebuilt on resize.
+    // Tall, sparse trees: two layers sized relative to the strip height.
+    (function buildForest() {
+      var NS = 'http://www.w3.org/2000/svg';
+      var forest = document.getElementById('forest');
+      var seed;
+      function rand() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+      function tree(x, th, tw, color, base) {
+        var tiers = 4, s = '', i, ty, twd;
+        s += '<rect x="' + (x - tw * 0.06).toFixed(1) + '" y="' + (base - th * 0.16).toFixed(1) + '" width="' + (tw * 0.12).toFixed(1) + '" height="' + (th * 0.16).toFixed(1) + '" fill="#4a3524"/>';
+        for (i = 0; i < tiers; i++) {
+          ty = base - th + i * th * 0.28;
+          twd = tw * (1 - i * 0.24);
+          s += '<polygon fill="' + color + '" points="' + x.toFixed(1) + ',' + ty.toFixed(1) + ' ' + (x - twd / 2).toFixed(1) + ',' + (ty + th * 0.40).toFixed(1) + ' ' + (x + twd / 2).toFixed(1) + ',' + (ty + th * 0.40).toFixed(1) + '"/>';
+        }
+        var g = document.createElementNS(NS, 'g');
+        g.innerHTML = s;
+        forest.appendChild(g);
+      }
+      function build() {
+        var w = Math.max(forest.clientWidth || 0, window.innerWidth || 1200);
+        var h = forest.clientHeight || 240;
+        forest.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+        forest.innerHTML = '<rect x="0" y="' + (h - 12) + '" width="' + w + '" height="12" fill="#eaf4ee"/>';
+        seed = 20241225;
+        var x = h * 0.25 + rand() * 30;
+        while (x < w - 10) { tree(x, h * (0.70 + rand() * 0.25), h * (0.34 + rand() * 0.18), rand() < 0.5 ? '#155c33' : '#125430', h); x += h * (0.34 + rand() * 0.22); }
+        x = h * 0.3 + rand() * 25;
+        while (x < w - 5) { tree(x, h * (0.88 + rand() * 0.12), h * (0.42 + rand() * 0.22), rand() < 0.5 ? '#0d4023' : '#0b3a20', h); x += h * (0.52 + rand() * 0.30); }
+      }
+      build();
+      var rt;
+      window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(build, 200); });
+    })();
+
+    // Stars and gentle snowfall (skipped when the user prefers reduced motion)
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var j, s;
+      for (j = 0; j < 24; j++) {
+        s = document.createElement('span');
+        s.className = 'star';
+        var sz = 1 + Math.random() * 2;
+        s.style.cssText = 'left:' + (Math.random() * 100) + 'vw;top:' + (Math.random() * 45) + 'vh;width:' + sz + 'px;height:' + sz + 'px;animation-delay:' + (-Math.random() * 3) + 's;';
+        document.body.appendChild(s);
+      }
+      for (j = 0; j < 36; j++) {
+        s = document.createElement('span');
+        s.className = 'snowflake';
+        var d = 3 + Math.random() * 4;
+        s.style.cssText = 'left:' + (Math.random() * 100) + 'vw;width:' + d + 'px;height:' + d + 'px;opacity:' + (0.35 + Math.random() * 0.5) + ';animation-duration:' + (7 + Math.random() * 8) + 's;animation-delay:' + (-Math.random() * 15) + 's;';
+        document.body.appendChild(s);
+      }
+    }
+  </script>
+</body>
+</html>
